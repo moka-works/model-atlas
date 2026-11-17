@@ -274,7 +274,8 @@
     "assemblyai": {
       "official": {
         "modelPatterns": [
-          "(?:universal|slam)-[a-z0-9][a-z0-9.\\-]*"
+          "(?:universal|slam)-[a-z0-9][a-z0-9.\\-]*",
+          "assemblyai-(?:stt|tts)-[a-z0-9][a-z0-9.\\-]*"
         ],
         "extraPages": [
           {
