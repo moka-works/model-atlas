@@ -226,7 +226,7 @@
       "Haiku 5.5 超过 100K 输入后价格跳档，长上下文成本需要单独测算。",
       "不提供独立嵌入或语音模型，完整多模态产品仍需拼接其他供应商。"
     ],
-    "pricingNote": "全系标准上下文为 1M tokens、输出上限 128K；Haiku 5.5 在输入超过 100K 后适用更高档位价格。",
+    "pricingNote": "全系标准上下文为 1M tokens、输出上限 128K；Haiku 5.5 在输入超过 100K 后适用更高档位价格；Fable 5.2 缓存读取 $0.20、缓存写入 $10 每百万 tokens，fast mode 按标准价 2 倍，美国境内推理为 1.1 倍。",
     "sources": [
       {
         "label": "官方定价页",
@@ -243,14 +243,48 @@
     ],
     "models": [
       {
+        "name": "Claude Fable 5.2",
+        "id": "claude-fable-5-2",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "旗舰",
+        "description": "Fable 系列最新一代旗舰，面向长程 Agent、复杂编码与深度研究；自适应思考与工具调用贯穿，缓存读取价降至 $0.20 / 百万 tokens。",
+        "tags": [
+          "长程 Agent",
+          "代码",
+          "自适应思考",
+          "视觉",
+          "缓存低价"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1M tokens"
+          },
+          {
+            "label": "最大输出",
+            "value": "128K tokens"
+          }
+        ],
+        "price": {
+          "primary": "$8",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $40 / 百万 tokens",
+          "note": "缓存读取 $0.20 / 写入 $10 每百万 tokens；fast mode 2x，美国境内推理 1.1x"
+        },
+        "docsUrl": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+      },
+      {
         "name": "Claude Fable 5.1",
         "id": "claude-fable-5-1",
         "category": "text",
         "alsoIn": [
           "multimodal"
         ],
-        "badge": "旗舰",
-        "description": "面向高难度长程任务、复杂代码与深度研究的旗舰档。自适应思考常开，适合把工具调用链拉得很长的工作流。",
+        "badge": "上一代",
+        "description": "面向高难度长程任务、复杂代码与深度研究的旗舰档。自适应思考常开，适合把工具调用链拉得很长的工作流。官方已将 Fable 5.1 归入 Legacy，仍可按原价调用。",
         "tags": [
           "长程 Agent",
           "代码",
@@ -402,7 +436,7 @@
       },
       {
         "title": "别把促销价当长期价",
-        "text": "Argon 与 Flash 当前均为限时价格，分别在 2026 年 11 月与 12 月后调整；预算模型应使用常规价做压力测试。"
+        "text": "Argon、Carbon 与 Flash 当前均为限时价格，分别在 2026 年 11 月底与 12 月底后调整；预算模型应使用常规价做压力测试。"
       },
       {
         "title": "视频生成进入同一套 API",
@@ -411,11 +445,11 @@
     ],
     "fitFor": "需要长视频、长文档或多种输入模态，且希望先用免费层验证，再逐步放量的团队。",
     "watchOuts": [
-      "Argon 与 Flash 的当前价格是限时价，到期后会明显调整。",
+      "Argon、Carbon 与 Flash 的当前价格是限时价，到期后会明显调整。",
       "免费层内容和数据可能用于产品改进，敏感业务应使用付费层。",
       "免费层不覆盖 Argon，旗舰型号的试用预算需单独安排。"
     ],
-    "pricingNote": "Argon 当前为 2026-11-30 前限时价，Flash 为 2026-12-31 前限时价；免费层有速率限制与数据使用条款。Omni 按 token 计费：输入 $1.50 / 百万 tokens，视频输出 $12 / 百万 tokens，约合 720p $0.07/秒、1080p $0.104/秒、4K $0.209/秒。",
+    "pricingNote": "Argon 与 Carbon 当前为 2026-11-30 前限时价，12-01 起均为 $4 / $20；Flash 为 2026-12-31 前限时价。Carbon 缓存 $0.10 / 百万 tokens，Hydrogen 缓存 $0.075；Decision 1 仅按输入 $0.10 / 百万 tokens 计费且不产生输出 tokens。Omni 按 token 计费：输入 $1.50 / 百万 tokens，视频输出 $12 / 百万 tokens，约合 720p $0.07/秒、1080p $0.104/秒、4K $0.209/秒。",
     "sources": [
       {
         "label": "Gemini API 定价",
@@ -431,6 +465,37 @@
       }
     ],
     "models": [
+      {
+        "name": "Gemini 4 Carbon",
+        "id": "gemini-4-carbon",
+        "category": "text",
+        "badge": "旗舰·限时价",
+        "description": "Gemini 4 的高能力推理型号，面向复杂软件工程、数学与科学问题、高事实准确率和长程 Agent；支持 1M 上下文与最高 1M tokens 的长解码输出。",
+        "tags": [
+          "复杂推理",
+          "软件工程",
+          "长程 Agent",
+          "1M 上下文",
+          "长输出"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1,048,576 tokens"
+          },
+          {
+            "label": "长输出",
+            "value": "可扩展至 1M"
+          }
+        ],
+        "price": {
+          "primary": "$2",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $10 / 百万 tokens",
+          "note": "2026-11-30 前限时价；12-01 起 $4 / $20；缓存 $0.10 / 百万 tokens"
+        },
+        "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon"
+      },
       {
         "name": "Gemini 4 Argon",
         "id": "gemini-4-argon",
@@ -467,6 +532,37 @@
           "note": "2026-11-30 前限时价；12-01 起 $4 / $20"
         },
         "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "id": "gemini-4-hydrogen",
+        "category": "text",
+        "badge": "主力",
+        "description": "面向日常 Coding 与 Agent 工作流的主力 Gemini 4 型号，统一 1M 上下文并支持最高 1M tokens 的长解码输出；有免费层，适合高频调用。",
+        "tags": [
+          "免费层",
+          "1M 上下文",
+          "Coding",
+          "Agent",
+          "长输出"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1,048,576 tokens"
+          },
+          {
+            "label": "长输出",
+            "value": "可扩展至 1M"
+          }
+        ],
+        "price": {
+          "primary": "$1.50",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $7.50 / 百万 tokens",
+          "note": "缓存 $0.075 / 百万 tokens；有免费层"
+        },
+        "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen"
       },
       {
         "name": "Gemini 3.8 Flash",
@@ -571,6 +667,37 @@
           "note": "720p 约 $0.07/秒；360p $0.023/秒、1080p $0.104/秒、4K $0.209/秒"
         },
         "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash"
+      },
+      {
+        "name": "Gemini Decision 1",
+        "id": "gemini-decision-1",
+        "category": "multimodal",
+        "badge": "决策 API",
+        "description": "面向二元、分类与评分式判定的多模态决策型号，可读取文本、图像、视频、音频与 PDF；通过 Decisions API 调用，只消耗输入 tokens，不产生输出 tokens。",
+        "tags": [
+          "二元判定",
+          "分类",
+          "评分",
+          "多模态输入",
+          "零输出 tokens"
+        ],
+        "specs": [
+          {
+            "label": "输入",
+            "value": "文本 / 图像 / 视频 / 音频 / PDF"
+          },
+          {
+            "label": "输出",
+            "value": "0 output tokens"
+          }
+        ],
+        "price": {
+          "primary": "$0.10",
+          "unit": "/ 百万输入 tokens",
+          "detail": "不产生输出 tokens",
+          "note": "每个请求的共享输入只计费一次；Decisions API 不支持 Batch"
+        },
+        "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-decision-1"
       }
     ]
   },
@@ -612,7 +739,7 @@
       "在售型号仅两款，复杂多模态或丰富产品线需求可能需要其他供应商补充。",
       "Pro 不支持视觉，图片理解要走 Flash。"
     ],
-    "pricingNote": "工作日高峰（北京时间 09:00–12:00、14:00–18:00）价格较高，其余时段为空闲价；缓存命中输入按更低价格计费。",
+    "pricingNote": "工作日高峰（北京时间 09:00–12:00、14:00–18:00）价格较高，其余时段为空闲价；缓存命中输入按更低价格计费。另有语音与 OCR 计费：TTS $0.45 / 万字符（限时 $0.225）、ASR $0.116 / 小时（限时 $0.058）、文件解析/OCR $0.225 / 千页。",
     "sources": [
       {
         "label": "中文定价",
@@ -710,7 +837,7 @@
       "DashScope SDK"
     ],
     "summary": "国内少见的全模态货架：从 1M 上下文的 Qwen 文本与视觉模型，到图像、视频和语音，都能在同一套百炼平台内接入与结算。",
-    "positioning": "百炼的优势是“一家买齐”。Qwen3.8 覆盖旗舰与走量档位，Wan 与 Qwen-Image 补齐图像视频，TTS 补上语音；代价是旗舰单价不低，部分模型的区域、并发与免费额度限制需要提前核对。",
+    "positioning": "百炼的优势是“一家买齐”。Qwen4-Max 接棒旗舰，Qwen3.8 覆盖主力与走量档位，Wan 与 Qwen-Image 补齐图像视频，TTS 补上语音；代价是旗舰单价不低，部分模型的区域、并发与免费额度限制需要提前核对。",
     "highlights": [
       {
         "title": "一套平台覆盖五种模态",
@@ -727,7 +854,7 @@
     ],
     "fitFor": "希望在一个国内平台上覆盖文本、视觉、图像、视频与语音，并重视中文文档与服务支持的团队。",
     "watchOuts": [
-      "旗舰 Qwen3.8-Max 的输入价是 Flash 的十余倍，主力业务通常需要按任务分层选型。",
+      "旗舰 Qwen4-Max 与 Qwen3.8-Max 的输入价仍远高于 Flash，主力业务通常需要按任务分层选型。",
       "免费额度绑定华北2（北京）地域，跨区或海外调用需自行核对可用性与价格。",
       "图像模型的默认并发较低（RPM 5），批量出图前需要申请提额。"
     ],
@@ -747,6 +874,37 @@
       }
     ],
     "models": [
+      {
+        "name": "Qwen4-Max",
+        "id": "qwen4-max",
+        "category": "text",
+        "badge": "旗舰",
+        "description": "通义千问新一代旗舰，支持非思考与思考模式、1M 上下文，输入 ¥10 / 输出 ¥30 每百万 tokens；缓存命中价降至 ¥0.5。",
+        "tags": [
+          "旗舰推理",
+          "思考模式",
+          "1M 上下文",
+          "上下文缓存",
+          "低价缓存"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1M tokens"
+          },
+          {
+            "label": "缓存命中",
+            "value": "¥0.5 / 百万 tokens"
+          }
+        ],
+        "price": {
+          "primary": "¥10",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 ¥30 / 百万 tokens",
+          "note": "缓存创建 5m ¥12.5 / 1h ¥20，命中 ¥0.5；北京地域有 100 万 tokens 免费额度"
+        },
+        "docsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing"
+      },
       {
         "name": "Qwen3.8-Max",
         "id": "qwen3.8-max",
@@ -1323,6 +1481,10 @@
       {
         "title": "M3.1 Flash 把文本入口压到 ¥1",
         "text": "1M 上下文、图像与视频输入，输入 ¥1 / 输出 ¥4 每百万 tokens，适合高频 Agent 与批量任务。"
+      },
+      {
+        "title": "H3 图像进入 token 计价",
+        "text": "H3-Image 按文本/图片输入与图片输出 tokens 计费，1K 出图约 ¥0.14；Highspeed 版输出 token 单价为 ¥50，4K 目前限时 5 折。"
       }
     ],
     "fitFor": "以语音合成、短视频生成或中文内容生产为核心，同时需要一款多模态文本模型的团队。",
@@ -1330,9 +1492,10 @@
       "M3.1 Flash 的思考模式默认开启且不可关闭，输出 token 会包含推理消耗，预算需按 max_completion_tokens 预留。",
       "M3 超过 512K tokens 的输入与输出价格约为低价档的两倍。",
       "语音按“万字符”计费，且一个汉字按两个字符计算，估算时需换算。",
-      "官方未公开统一免费额度，试用成本需按控制台活动确认。"
+      "官方未公开统一免费额度，试用成本需按控制台活动确认。",
+      "H3-Image 按 token 计费，单张费用会随提示词长度与参考图数量浮动；4K 限时 5 折截至 2026-11-18。"
     ],
-    "pricingNote": "人民币刊例价；M3.1 Flash 输入 ¥1 / 输出 ¥4、缓存输入 ¥0.1（每百万 tokens），M3 为永久五折后价格；语音按万字符（1 汉字 = 2 字符）、视频按条、图像按张计费。",
+    "pricingNote": "人民币刊例价；M3.1 Flash 输入 ¥1 / 输出 ¥4、缓存输入 ¥0.1（每百万 tokens），M3 为永久五折后价格；语音按万字符（1 汉字 = 2 字符）、视频按条或按秒、图像按张或按输出 tokens 计费。",
     "sources": [
       {
         "label": "MiniMax 开放平台",
@@ -1476,6 +1639,68 @@
           "detail": "768P 6s ¥2.00；1080P 6s ¥3.50"
         },
         "docsUrl": "https://platform.minimax.cn/docs/guides/video-generation"
+      },
+      {
+        "name": "MiniMax-H3-Image",
+        "id": "MiniMax-H3-Image",
+        "category": "image",
+        "badge": "token 计价",
+        "description": "H3 系列标准图像生成型号，按文本输入、图片输入与图片输出 tokens 计费；1K 输出单张约 ¥0.143，支持 2K / 4K 输出与参考图编辑。",
+        "tags": [
+          "文生图",
+          "图片编辑",
+          "1K / 2K / 4K",
+          "token 计价",
+          "参考图"
+        ],
+        "specs": [
+          {
+            "label": "输出分辨率",
+            "value": "1K / 2K / 4K"
+          },
+          {
+            "label": "单张费用",
+            "value": "1K 约 ¥0.143 起"
+          }
+        ],
+        "price": {
+          "primary": "¥25",
+          "unit": "/ 百万输出 tokens",
+          "detail": "文本输入 ¥15 / 图片输入 ¥10 / 百万 tokens",
+          "note": "1K 图约 ¥0.143、2K ¥0.153；4K 列表价 ¥0.452，限时 5 折至 ¥0.2261（截至 2026-11-18）"
+        },
+        "docsUrl": "https://platform.minimax.cn/docs/guides/image-generation"
+      },
+      {
+        "name": "MiniMax-H3-Image-Highspeed",
+        "id": "MiniMax-H3-Image-Highspeed",
+        "category": "image",
+        "badge": "极速",
+        "description": "H3 系列极速图像型号，输出 token 单价为标准版两倍，换取更快出图；1K 输出单张约 ¥0.232。",
+        "tags": [
+          "文生图",
+          "图片编辑",
+          "极速",
+          "1K / 2K / 4K",
+          "token 计价"
+        ],
+        "specs": [
+          {
+            "label": "输出分辨率",
+            "value": "1K / 2K / 4K"
+          },
+          {
+            "label": "单张费用",
+            "value": "1K 约 ¥0.232 起"
+          }
+        ],
+        "price": {
+          "primary": "¥50",
+          "unit": "/ 百万输出 tokens",
+          "detail": "文本输入 ¥15 / 图片输入 ¥20 / 百万 tokens",
+          "note": "1K ¥0.232、2K ¥0.238；4K 列表价 ¥0.855，限时 5 折至 ¥0.4275（截至 2026-11-18）"
+        },
+        "docsUrl": "https://platform.minimax.cn/docs/guides/image-generation"
       },
       {
         "name": "Image-01",
@@ -2528,7 +2753,7 @@
       },
       {
         "title": "从 TTS 延伸成完整语音栈",
-        "text": "Scribe 系列覆盖预录与实时转写，配音、音乐和 Agent 工具也能纳入同一个账号体系。"
+        "text": "Scribe v3 与 v3 Live 分别覆盖预录与实时转写，配音、音乐和 Agent 工具也能纳入同一个账号体系。"
       },
       {
         "title": "低延迟型号可选",
@@ -2616,6 +2841,64 @@
         "docsUrl": "https://elevenlabs.io/docs/overview/models"
       },
       {
+        "name": "Scribe v3",
+        "id": "scribe_v3",
+        "category": "speech",
+        "badge": "最新 STT",
+        "description": "Scribe 系列最新预录转写型号，官方称比 Scribe v2 错误率低 27%，支持 90+ 语言、说话人分离与数字/语言提示。",
+        "tags": [
+          "90+ 语言",
+          "预录转写",
+          "说话人分离",
+          "更低错误率"
+        ],
+        "specs": [
+          {
+            "label": "类型",
+            "value": "STT · 预录"
+          },
+          {
+            "label": "语言",
+            "value": "90+"
+          }
+        ],
+        "price": {
+          "primary": "$0.20",
+          "unit": "/ 音频小时",
+          "detail": "转写质量与功能以官方模型页为准"
+        },
+        "docsUrl": "https://elevenlabs.io/docs/overview/models"
+      },
+      {
+        "name": "Scribe v3 Live",
+        "id": "scribe_v3_live",
+        "category": "speech",
+        "badge": "实时·最新",
+        "description": "Scribe 系列最新实时转写型号，官方称比 v2 Realtime 错误率低 43%，改进轮次检测，支持 90+ 语言与关键术语库。",
+        "tags": [
+          "实时流式",
+          "90+ 语言",
+          "轮次检测",
+          "关键术语"
+        ],
+        "specs": [
+          {
+            "label": "类型",
+            "value": "STT · 实时"
+          },
+          {
+            "label": "语言",
+            "value": "90+"
+          }
+        ],
+        "price": {
+          "primary": "$0.22",
+          "unit": "/ 音频小时",
+          "detail": "实时并发与流式规则以官网为准"
+        },
+        "docsUrl": "https://elevenlabs.io/docs/overview/models"
+      },
+      {
         "name": "Scribe v2",
         "id": "scribe_v2",
         "category": "speech",
@@ -2638,7 +2921,7 @@
           }
         ],
         "price": {
-          "primary": "$0.22",
+          "primary": "$0.20",
           "unit": "/ 音频小时",
           "detail": "转写质量与功能以官方模型页为准"
         },
@@ -2649,7 +2932,7 @@
         "id": "scribe_v2_realtime",
         "category": "speech",
         "badge": "实时",
-        "description": "面向实时语音的转写型号，官方标称约 150ms 延迟，适合实时字幕、语音助手和电话场景。",
+        "description": "面向实时语音的转写型号，官方标称约 150ms 延迟，适合实时字幕、语音助手和电话场景。官方已将价格下调至 $0.22 / 音频小时。",
         "tags": [
           "约 150ms",
           "实时流式",
@@ -2667,7 +2950,7 @@
           }
         ],
         "price": {
-          "primary": "$0.39",
+          "primary": "$0.22",
           "unit": "/ 音频小时",
           "detail": "实时并发与流式规则以官网为准"
         },
@@ -3012,12 +3295,12 @@
       "WebSocket 实时",
       "Voice Agent"
     ],
-    "summary": "高准确度、低价格的转写与语音理解平台，免费额度大。STT 是核心，独立 TTS 尚未正式上线。",
+    "summary": "高准确度、低价格的转写与语音理解平台，免费额度大。STT 是核心，2026 年 10 月起补充流式 TTS。",
     "positioning": "AssemblyAI 把重心放在“听懂并整理音频”：预录、实时、说话人分离、摘要与语音理解在同一条产品线里。如果你的需求是语音转文本及结构化分析，它的性价比很高。",
     "highlights": [
       {
         "title": "STT 是绝对主场",
-        "text": "从低价 Universal-2 到 Realtime 型号，覆盖 99 种语言与面向对话的低延迟转写，选择边界清晰。"
+        "text": "从低价 Universal-2 到 STT-3.7 与 STT-3.7-Realtime 系列，覆盖 99 种语言与面向对话的低延迟转写，选择边界清晰。"
       },
       {
         "title": "转写之后还能理解",
@@ -3026,15 +3309,19 @@
       {
         "title": "免费额度适合真实试用",
         "text": "185 小时预录与 333 小时流式额度足以跑完一个原型甚至小规模内部项目。"
+      },
+      {
+        "title": "TTS 补齐语音输出",
+        "text": "AssemblyAI-TTS-1 以 $15 / 百万输入字符提供流式合成、声音克隆与逐词时间戳，可与 STT-3.7-Realtime-Agent 组成完整语音 Agent。"
       }
     ],
     "fitFor": "以转写、会议分析、字幕与语音理解为核心，且可以接受外接 TTS 的开发者与产品团队。",
     "watchOuts": [
-      "没有已上线的独立 TTS API，完整语音输出链路需要外接供应商。",
+      "TTS 按输入字符计价（$15 / 百万字符），与 STT 的按音频小时计价不同，成本模型需要分开测算。",
       "不同型号的语言覆盖差异很大：99 语言不等于每个型号都支持 99 语言。",
       "预录与实时价格相差明显，应按真实使用场景测试，而不是只比较最低价。"
     ],
-    "pricingNote": "预录与流式按音频小时分别计价；Voice Agent 有单独的价格与额度，独立 TTS 尚未上线。",
+    "pricingNote": "预录与流式按音频小时分别计价：STT-3.7 $0.21/小时，实时型号 $0.30–$0.45/小时；TTS 按输入字符 $15 / 百万字符计费；Voice Agent 有单独的价格与额度。",
     "sources": [
       {
         "label": "官方定价",
@@ -3051,11 +3338,41 @@
     ],
     "models": [
       {
+        "name": "AssemblyAI-STT-3.7",
+        "id": "assemblyai-stt-3-7",
+        "category": "speech",
+        "badge": "最新预录",
+        "description": "AssemblyAI 新一代预录旗舰，支持 32 种语言与原生代码切换，关键术语提示最多 1,000 词；官方建议作为默认预录型号。",
+        "tags": [
+          "预录",
+          "32 语言",
+          "代码切换",
+          "关键术语",
+          "旗舰"
+        ],
+        "specs": [
+          {
+            "label": "模式",
+            "value": "异步 / 预录"
+          },
+          {
+            "label": "语言",
+            "value": "32"
+          }
+        ],
+        "price": {
+          "primary": "$0.21",
+          "unit": "/ 音频小时",
+          "detail": "语音理解附加功能可能另行计费"
+        },
+        "docsUrl": "https://www.assemblyai.com/docs/pre-recorded-audio/select-the-speech-model"
+      },
+      {
         "name": "Universal-3.5 Pro",
         "id": "universal-3-5-pro",
         "category": "speech",
-        "badge": "高精度预录",
-        "description": "面向复杂音频的高精度预录转写型号，支持代码切换、说话人分离与多语言，适合会议、访谈和媒体内容。",
+        "badge": "上一代·预录",
+        "description": "面向复杂音频的高精度预录转写型号，支持代码切换、说话人分离与多语言，适合会议、访谈和媒体内容。官方已将其标记为废弃，后续请求将迁移至 AssemblyAI-STT-3.7；当前仍按 $0.21 / 音频小时计费。",
         "tags": [
           "预录",
           "18 语言",
@@ -3083,8 +3400,8 @@
         "name": "Universal-3.6 Pro Realtime",
         "id": "universal-3-6-pro-realtime",
         "category": "speech",
-        "badge": "实时",
-        "description": "面向实时语音的低延迟型号，支持 32 种语言与上下文记忆，适合客服、语音助手和实时字幕。",
+        "badge": "上一代·实时",
+        "description": "面向实时语音的低延迟型号，支持 32 种语言与上下文记忆，适合客服、语音助手和实时字幕。官方称其为上一代实时旗舰但仍受支持；新一代为 AssemblyAI-STT-3.7-Realtime（$0.30）与 Realtime-Agent（$0.45）。",
         "tags": [
           "实时",
           "32 语言",
@@ -3136,6 +3453,36 @@
           "detail": "语音理解附加功能可能另行计费"
         },
         "docsUrl": "https://www.assemblyai.com/docs/pre-recorded-audio/select-the-speech-model"
+      },
+      {
+        "name": "AssemblyAI-TTS-1",
+        "id": "AssemblyAI-TTS-1",
+        "category": "speech",
+        "badge": "2026.10 新上线",
+        "description": "AssemblyAI 的流式语音合成型号，面向实时语音 Agent；支持数千音色、声音克隆、逐词时间戳与 6 种语言。",
+        "tags": [
+          "TTS",
+          "流式合成",
+          "声音克隆",
+          "逐词时间戳",
+          "6 语言"
+        ],
+        "specs": [
+          {
+            "label": "语言",
+            "value": "6（en/es/de/fr/it/pt）"
+          },
+          {
+            "label": "计费",
+            "value": "按输入字符"
+          }
+        ],
+        "price": {
+          "primary": "$15",
+          "unit": "/ 百万输入字符",
+          "detail": "按发送到 API 的输入字符计费"
+        },
+        "docsUrl": "https://www.assemblyai.com/docs/tts/getting-started/quickstart"
       }
     ]
   }
