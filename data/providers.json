@@ -16,8 +16,8 @@
       "流式",
       "Realtime WebSocket"
     ],
-    "summary": "把推理、工具调用、多模态输入与计算机操作放在同一套 API 里。产品线分层清楚，旗舰贵，低价档极具攻击性。",
-    "positioning": "OpenAI 的优势不只在单个模型，而在于把推理、工具、视觉和行动能力放进一套成熟接口的完整度。它适合做产品主干，但需要主动管理模型路由与长上下文成本。",
+    "summary": "把推理、工具调用、多模态输入、图像生成与实时语音放在同一套 API 里。产品线分层清楚，旗舰贵，低价档极具攻击性。",
+    "positioning": "OpenAI 的优势不只在单个模型，而在于把推理、工具、视觉、图像生成、实时语音和行动能力放进一套成熟接口的完整度。它适合做产品主干，但需要主动管理模型路由与长上下文成本。",
     "highlights": [
       {
         "title": "一套 API，覆盖完整任务链",
@@ -25,7 +25,7 @@
       },
       {
         "title": "价格阶梯拉得很开",
-        "text": "从 Luna 的 $0.10 输入价到 Astra 的 $10，可以把抽取、路由和重推理拆给不同档位，不必所有请求都走旗舰。"
+        "text": "从 Luna 的 $0.10 输入价到 Astra 的 $8–10，可以把抽取、路由和重推理拆给不同档位，不必所有请求都走旗舰。"
       },
       {
         "title": "超长上下文要读细则",
@@ -38,7 +38,7 @@
       "免费额度并非普遍可用，不能用嵌入型号的免费限速档推断通用试用政策。",
       "模型代际更新快，上线时应固定 model ID 并关注迁移公告。"
     ],
-    "pricingNote": "标价为官网标准输入 / 输出 token 价；输入超过 272K 的请求按长上下文费率计费，缓存与批处理价格另计。",
+    "pricingNote": "文本标价为官网标准输入 / 输出 token 价；输入超过 272K 的请求按长上下文费率计费。图像模型按图像 token 计价，实时语音按时长计价，缓存与批处理价格另计。",
     "sources": [
       {
         "label": "API 定价",
@@ -54,6 +54,64 @@
       }
     ],
     "models": [
+      {
+        "name": "GPT-6.2 Astra",
+        "id": "gpt-6.2-astra",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "旗舰",
+        "description": "GPT-6.2 的旗舰档，官方称其为当前最强模型，面向高难度推理、复杂编程与长程 Agent；1.05M 上下文，标准价覆盖 272K 以内请求。",
+        "tags": [
+          "复杂推理",
+          "编程",
+          "长程 Agent",
+          "视觉输入"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1.05M tokens"
+          }
+        ],
+        "price": {
+          "primary": "$8",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $40 / 百万 tokens",
+          "note": "缓存输入 $0.40 / 百万 tokens；输入超过 272K 后按官方长上下文费率另计"
+        },
+        "docsUrl": "https://openai.com/api/pricing/"
+      },
+      {
+        "name": "GPT-6.2 Sol",
+        "id": "gpt-6.2-sol",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "均衡",
+        "description": "GPT-6.2 的日常档位，官方定位为编程与大规模 Agent 的主力选择，价格与上一代 Sol 持平。",
+        "tags": [
+          "推理",
+          "工具调用",
+          "视觉输入",
+          "高性价比"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1.05M tokens"
+          }
+        ],
+        "price": {
+          "primary": "$2",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $10 / 百万 tokens",
+          "note": "缓存输入 $0.10 / 百万 tokens；输入超过 272K 后按官方长上下文费率另计"
+        },
+        "docsUrl": "https://openai.com/api/pricing/"
+      },
       {
         "name": "GPT-6 Astra",
         "id": "gpt-6-astra",
@@ -185,6 +243,68 @@
           "note": "长上下文与缓存价格按官方细则另计"
         },
         "docsUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      {
+        "name": "GPT-Image-2.6",
+        "id": "gpt-image-2.6",
+        "category": "image",
+        "badge": "精准编辑",
+        "description": "OpenAI 新一代图像生成与编辑模型，分 Sunburst（编辑精度优先）与 Flare（生成速度优先）两个变体，覆盖高保真生成、精准编辑与生产级创意工作流。",
+        "tags": [
+          "文生图",
+          "图像编辑",
+          "高保真",
+          "Sunburst / Flare"
+        ],
+        "specs": [
+          {
+            "label": "变体",
+            "value": "Sunburst / Flare"
+          },
+          {
+            "label": "输入",
+            "value": "文本 / 图像"
+          },
+          {
+            "label": "计费",
+            "value": "按图像 token"
+          }
+        ],
+        "price": {
+          "primary": "$8",
+          "unit": "/ 百万图像输入 tokens",
+          "detail": "输出 $30 / 百万 tokens；缓存输入 $2 / 百万 tokens",
+          "note": "文本输入 $5 / 百万 tokens；实际单张成本随分辨率与质量档位变化"
+        },
+        "docsUrl": "https://openai.com/api/pricing/"
+      },
+      {
+        "name": "GPT-Live-1.1",
+        "id": "gpt-live-1.1",
+        "category": "speech",
+        "badge": "实时语音",
+        "description": "面向自然、富有表现力的实时语音对话的型号，适合语音助手与低延迟对话；按时长计费，待机另有低价。",
+        "tags": [
+          "实时语音",
+          "语音对话",
+          "低延迟"
+        ],
+        "specs": [
+          {
+            "label": "计费",
+            "value": "按分钟 / 秒"
+          },
+          {
+            "label": "待机",
+            "value": "$0.02 / 分钟"
+          }
+        ],
+        "price": {
+          "primary": "$0.05",
+          "unit": "/ 分钟",
+          "detail": "每秒 $0.00083；待机 $0.02 / 分钟"
+        },
+        "docsUrl": "https://openai.com/api/pricing/"
       }
     ]
   },
@@ -447,9 +567,9 @@
     "watchOuts": [
       "Argon、Carbon 与 Flash 的当前价格是限时价，到期后会明显调整。",
       "免费层内容和数据可能用于产品改进，敏感业务应使用付费层。",
-      "免费层不覆盖 Argon，旗舰型号的试用预算需单独安排。"
+      "免费层不覆盖 Argon 与 Neon，旗舰型号的试用预算需单独安排。"
     ],
-    "pricingNote": "Argon 与 Carbon 当前为 2026-11-30 前限时价，12-01 起均为 $4 / $20；Flash 为 2026-12-31 前限时价。Carbon 缓存 $0.10 / 百万 tokens，Hydrogen 缓存 $0.075；Decision 1 仅按输入 $0.10 / 百万 tokens 计费且不产生输出 tokens。Omni 按 token 计费：输入 $1.50 / 百万 tokens，视频输出 $12 / 百万 tokens，约合 720p $0.07/秒、1080p $0.104/秒、4K $0.209/秒。",
+    "pricingNote": "Argon 与 Carbon 当前为 2026-11-30 前限时价，12-01 起均为 $4 / $20；Flash 为 2026-12-31 前限时价。Neon 为 $3 / $15，缓存 $0.15，且不提供免费层。Carbon 缓存 $0.10 / 百万 tokens，Hydrogen 缓存 $0.075；Decision 1 仅按输入 $0.10 / 百万 tokens 计费且不产生输出 tokens。Omni 按 token 计费：输入 $1.50 / 百万 tokens，视频输出 $12 / 百万 tokens，约合 720p $0.07/秒、1080p $0.104/秒、4K $0.209/秒。",
     "sources": [
       {
         "label": "Gemini API 定价",
@@ -532,6 +652,43 @@
           "note": "2026-11-30 前限时价；12-01 起 $4 / $20"
         },
         "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon"
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "id": "gemini-4-neon",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "快速旗舰",
+        "description": "Gemini 4 的快速前沿档位，官方定位为在复杂软件工程、知识工作与科学任务里更快完成任务；统一 1M 上下文，支持最高 1M tokens 长解码。",
+        "tags": [
+          "快速推理",
+          "1M 上下文",
+          "全模态输入",
+          "长输出"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1,048,576 tokens"
+          },
+          {
+            "label": "最大输出",
+            "value": "65,536 tokens（长解码可扩展至 1M）"
+          },
+          {
+            "label": "输入",
+            "value": "文本 / 图像 / 视频 / 音频 / PDF"
+          }
+        ],
+        "price": {
+          "primary": "$3",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 $15 / 百万 tokens",
+          "note": "缓存 $0.15 / 百万 tokens；无免费层，仅支持隐式缓存"
+        },
+        "docsUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon"
       },
       {
         "name": "Gemini 4 Hydrogen",
@@ -901,7 +1058,7 @@
           "primary": "¥10",
           "unit": "/ 百万输入 tokens",
           "detail": "输出 ¥30 / 百万 tokens",
-          "note": "缓存创建 5m ¥12.5 / 1h ¥20，命中 ¥0.5；北京地域有 100 万 tokens 免费额度"
+          "note": "显式缓存创建按输入价 125%（¥12.5），命中按 10%（¥0.5）；北京地域有 100 万 tokens 免费额度"
         },
         "docsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing"
       },
@@ -1750,7 +1907,7 @@
       "流式"
     ],
     "summary": "模型覆盖全、更新节奏快，Seedream 与 Seedance 在图像视频创作上尤其突出。价格激进，但快照 ID 与活动规则需要接入前核对。",
-    "positioning": "火山方舟把豆包系列做成一条快速迭代的产品线：文本有周更的 Seed-Evolving，多模态与 Turbo 覆盖日常流量，图像视频则用 Seedream / Seedance 打出创作能力。代价是型号命名与快照较多，稳定性优先的项目要锁定版本。",
+    "positioning": "火山方舟把豆包系列做成一条快速迭代的产品线：文本有周更的 Seed-Evolving，Seed 2.1 的 Pro / Lite / Turbo 覆盖高、中、低档，图像视频则用 Seedream / Seedance 打出创作能力。代价是型号命名与快照较多，稳定性优先的项目要锁定版本。",
     "highlights": [
       {
         "title": "Seedance 走向有声与全参考",
@@ -1758,7 +1915,7 @@
       },
       {
         "title": "文本型号更新极快",
-        "text": "Doubao-Seed-Evolving 按周迭代，适合追新；生产环境则应锁定快照版本。"
+        "text": "Doubao-Seed-Evolving 按周迭代，Seed 2.1 再按 Pro / Lite / Turbo 分档；生产环境应锁定快照版本。"
       },
       {
         "title": "图像编辑分项计价",
@@ -1818,6 +1975,71 @@
           "detail": "输出 ¥30 / 百万 tokens"
         },
         "docsUrl": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving"
+      },
+      {
+        "name": "Doubao-Seed-2.1-Pro",
+        "id": "doubao-seed-2-1-pro",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "旗舰",
+        "description": "Seed 2.1 的旗舰档，1M 上下文，支持图像与视频输入；刊例价与 Seed-Evolving 相同，适合需要固定版本的复杂任务。",
+        "tags": [
+          "旗舰",
+          "图/视频输入",
+          "1M 上下文"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1M tokens"
+          },
+          {
+            "label": "输入模态",
+            "value": "文本 / 图像 / 视频"
+          }
+        ],
+        "price": {
+          "primary": "¥6",
+          "unit": "/ 百万输入 tokens",
+          "detail": "输出 ¥30 / 百万 tokens",
+          "note": "缓存命中 ¥1.20 / 百万 tokens；缓存存储 ¥0.017 / 百万 tokens/小时"
+        },
+        "docsUrl": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro"
+      },
+      {
+        "name": "Doubao-Seed-2.1-Lite",
+        "id": "doubao-seed-2-1-lite",
+        "category": "text",
+        "alsoIn": [
+          "multimodal"
+        ],
+        "badge": "低成本",
+        "description": "Seed 2.1 的走量档，1M 上下文并支持音频输入；文本输入 ¥0.8、输出 ¥2.7，适合高并发与成本敏感场景。",
+        "tags": [
+          "低成本",
+          "音频输入",
+          "1M 上下文",
+          "高并发"
+        ],
+        "specs": [
+          {
+            "label": "上下文",
+            "value": "1M tokens"
+          },
+          {
+            "label": "输入模态",
+            "value": "文本 / 图像 / 视频 / 音频"
+          }
+        ],
+        "price": {
+          "primary": "¥0.8",
+          "unit": "/ 百万输入 tokens（非音频）",
+          "detail": "输出 ¥2.7 / 百万 tokens；音频输入 ¥12 / 百万 tokens",
+          "note": "缓存命中 ¥0.16（音频 ¥2.40）/ 百万 tokens"
+        },
+        "docsUrl": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite"
       },
       {
         "name": "Doubao-Seed-2.1-Turbo",
@@ -2412,7 +2634,7 @@
       "REST",
       "异步任务"
     ],
-    "summary": "4.0 把单次时长推到 30 秒，并带来最多 15 个混合参考与 10 个关键帧；4.0 Flash 以固定 720p 和更低单价覆盖轻量场景，3.0 系列则继续覆盖 Turbo、原生音画与 4K。",
+    "summary": "4.0 把单次时长推到 30 秒，并带来最多 15 个混合参考与 10 个关键帧，价格覆盖 720p 到 4K；4.0 Flash 以固定 720p 和更低单价覆盖轻量场景，3.0 系列则继续覆盖 Turbo、原生音画与 4K。",
     "positioning": "可灵的产品线正从 3.0 的可控成片过渡到 4.0 的长镜头与多参考：4.0 单次最长 30 秒，支持图片、视频、元素与声音混合参考，以及成片局部编辑；4.0 Flash 用固定 720p、3–20 秒和更低的 Unit 单价承接轻量场景。两者都需要 Flagship 资源包，实际预算应按画质、参考视频与计费时长组合计算。",
     "highlights": [
       {
@@ -2421,7 +2643,7 @@
       },
       {
         "title": "4.0 与 4.0 Flash 已上线",
-        "text": "4.0 覆盖 720p / 1080p 与混合参考；4.0 Flash 固定 720p、3–20 秒，单价约 0.4–0.6 Unit/s。两者均需 Flagship 资源包。"
+        "text": "4.0 覆盖 720p / 1080p / 4K 与混合参考；4.0 Flash 固定 720p、3–20 秒，单价约 0.4–0.6 Unit/s。两者均需 Flagship 资源包。"
       },
       {
         "title": "3.0 仍是生产主力",
@@ -2432,12 +2654,12 @@
     "watchOuts": [
       "Kling 4.0 与 4.0 Flash 都需购买 Flagship 资源包，价格仍可能随官方调整。",
       "4.0 Flash 仅支持 720p、3–20 秒；带视频输入时按输入与输出的总时长计费。",
-      "4.0 价目只列出 720p / 1080p，未列 4K。",
+      "4.0 的 4K 档为 3.5 Unit/s（1080p 1.5 Unit/s）；HDR 再加 0.3–0.5 Unit/s。",
       "Turbo 不支持尾帧与 4K，但价格更低；功能差异需按型号确认。",
       "音频、4K 与视频参考都会改变每秒单价，预算要按最终参数组合计算。",
       "异步任务与并发限制会影响批量出片节拍，接入前需核对账户等级。"
     ],
-    "pricingNote": "美元计价，按输出秒数计费；3.0、4.0 与 4.0 Flash 均以 Unit 计价（1 Unit ≈ $0.14），4.0 / 4.0 Flash 需购买 Flagship 资源包。4.0 Flash 仅 720p；带视频输入时，输入≤输出按输出时长×2 计费，输入>输出按输入+输出时长计费。",
+    "pricingNote": "美元计价，按输出秒数计费；3.0、4.0 与 4.0 Flash 均以 Unit 计价（1 Unit ≈ $0.14），4.0 / 4.0 Flash 需购买 Flagship 资源包。4.0 支持 720p / 1080p / 4K，HDR 另加 0.3（1080p）或 0.5（4K）Unit/s；4.0 Flash 仅 720p。带视频输入时，输入≤输出按输出时长×2 计费，输入>输出按输入+输出时长计费。",
     "sources": [
       {
         "label": "API 文档",
@@ -2457,8 +2679,8 @@
         "name": "Kling 4.0",
         "id": "kling-4.0",
         "category": "video",
-        "badge": "30s",
-        "description": "Kling 4.0 正式版，单次最长 30 秒，支持最多 15 个图片、视频、元素与声音混合参考，最多 10 个关键帧和成片局部编辑；需购买 Flagship 资源包或联系账户经理。",
+        "badge": "30s · 4K",
+        "description": "Kling 4.0 正式版，单次最长 30 秒，支持最多 15 个图片、视频、元素与声音混合参考，最多 10 个关键帧和成片局部编辑；输出覆盖 720p / 1080p / 4K，HDR 另计。",
         "tags": [
           "30 秒",
           "Omni Reference",
@@ -2473,7 +2695,7 @@
           },
           {
             "label": "分辨率",
-            "value": "720p / 1080p"
+            "value": "720p / 1080p / 4K"
           },
           {
             "label": "参考",
@@ -2487,8 +2709,8 @@
         "price": {
           "primary": "$0.084 起",
           "unit": "/ 秒（720p，带视频输入）",
-          "detail": "720p 无视频输入 $0.14；1080p 无视频输入 $0.21；1080p 带视频输入 $0.126",
-          "note": "1 Unit ≈ $0.14；需购买 Flagship 资源包"
+          "detail": "720p 无视频输入 $0.14；1080p $0.21；4K $0.49；带视频输入 $0.084–$0.294",
+          "note": "1 Unit ≈ $0.14；HDR 1080p +$0.042、4K +$0.07 每秒；需购买 Flagship 资源包"
         },
         "docsUrl": "https://kling.ai/document-api/api/video/4-0/image-to-video"
       },
