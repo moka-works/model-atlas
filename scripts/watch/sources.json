@@ -318,6 +318,15 @@
           }
         ]
       }
+    },
+    "sand-ai": {
+      "official": {
+        "modelPatterns": [
+          "magi-[0-9][a-z0-9.\\-]*"
+        ],
+        "priceSignal": false,
+        "note": "官方定价页把 0.08 USD/s 写成正文文本，价格 token 混入脚本数字；只监控型号，价格人工核对。"
+      }
     }
   }
 }
